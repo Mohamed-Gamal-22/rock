@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>حجر · ورقة · مقص</title>
+  </head>
+  <body>
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+
+    <main class="game-shell">
+      <header class="game-header">
+        <p class="game-tag">لعبة سريعة · 10 جولات</p>
+        <h1 class="game-title">حجر · ورقة · مقص</h1>
+      </header>
+
+      <section class="scoreboard">
+        <article class="score-card score-player">
+          <span class="score-label">أنت</span>
+          <strong class="score-value" id="playerScore">0</strong>
+        </article>
+        <article class="score-card score-draw">
+          <span class="score-label">تعادل</span>
+          <strong class="score-value" id="drawScore">0</strong>
+        </article>
+        <article class="score-card score-computer">
+          <span class="score-label">الكمبيوتر</span>
+          <strong class="score-value" id="computerScore">0</strong>
+        </article>
+      </section>
+
+      <section class="round-panel">
+        <div class="round-meta">
+          <span class="round-badge"
+            >الجولة <span id="roundCount">0</span> / <span id="maxRounds">10</span></span
+          >
+          <button class="btn btn-ghost" type="button" id="newGameBtn">لعبة جديدة</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <section class="choices-grid">
+        <button class="choice-btn" type="button" data-choice="cut" aria-label="مقص">
+          <span class="choice-glow"></span>
+          <img src="images/cut.png" alt="مقص" />
+          <span class="choice-name">مقص</span>
+        </button>
+        <button class="choice-btn" type="button" data-choice="rock" aria-label="حجر">
+          <span class="choice-glow"></span>
+          <img src="images/rock.png" alt="حجر" />
+          <span class="choice-name">حجر</span>
+        </button>
+        <button class="choice-btn" type="button" data-choice="paper" aria-label="ورقة">
+          <span class="choice-glow"></span>
+          <img src="images/paper.png" alt="ورقة" />
+          <span class="choice-name">ورقة</span>
+        </button>
+      </section>
+
+      <p class="hint" id="gameHint">اختار حركتك للبدء</p>
+    </main>
+
+    <div class="overlay hidden" id="battleOverlay" aria-hidden="true">
+      <div class="overlay-card">
+        <p class="battle-status" id="battleStatus">جاري اللعب...</p>
+
+        <div class="battle-stage">
+          <article class="fighter-card" id="playerCard">
+            <span class="fighter-label">أنت</span>
+            <div class="fighter-image">
+              <img src="images/rock.png" id="playerChoiceImg" alt="" />
+            </div>
+          </article>
+
+          <div class="vs" id="vsBadge">VS</div>
+
+          <article class="fighter-card" id="computerCard">
+            <span class="fighter-label">الكمبيوتر</span>
+            <div class="fighter-image">
+              <img src="images/rock.png" id="computerChoiceImg" alt="" />
+            </div>
+          </article>
+        </div>
+
+        <div class="result-panel hidden" id="resultPanel">
+          <h2 class="result-text" id="resultText"></h2>
+          <p class="result-detail" id="resultDetail"></p>
+          <button class="btn btn-primary" type="button" id="playAgainBtn">الجولة التالية</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>
